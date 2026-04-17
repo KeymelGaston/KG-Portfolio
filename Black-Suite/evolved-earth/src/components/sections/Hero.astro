@@ -1,0 +1,142 @@
+---
+// src/components/Hero.astro
+---
+
+<!-- GSAP con defer (carga en background) -->
+<script is:global defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+
+
+
+<section
+  id="hero"
+  class="relative min-h-screen flex flex-col items-center justify-center gap-6 bg-white dark:bg-black overflow-hidden transition-colors duration-1000 ease-in-out"
+>
+  <!-- BS -->
+  <h1
+    id="bs-text"
+    class="text-[14vw] md:text-[11vw] lg:text-[9vw] xl:text-[8vw]
+           font-['Playfair_Display'] italic font-bold text-black dark:text-white
+           opacity-0 select-none leading-tight tracking-tighter
+           will-change-filter will-change-opacity will-change-transform
+           drop-shadow-md dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.25)]"
+    style="font-family: 'Playfair Display', serif; font-style: italic;"
+    aria-label="BS"
+  >
+    BS
+  </h1>
+
+  <!-- Black ~ Suite -->
+  <p
+    id="subtitle"
+    class="text-[4.2vw] md:text-[3.4vw] lg:text-[2.7vw] xl:text-[2.2vw]
+           font-['Playfair_Display'] italic font-light
+           tracking-widest text-gray-700 dark:text-gray-200
+           opacity-0 select-none
+           will-change-transform will-change-opacity"
+    style="font-family: 'Playfair Display', serif; font-style: italic; letter-spacing: 0.3em;"
+  >
+    Black <span class="mx-2 text-gray-500 dark:text-gray-400">~</span> Suite
+  </p>
+</section>
+
+<style is:global>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 1s ease, color 1s ease; /* transición global extra */
+  }
+
+  /* Mejora la transición del filtro en modo oscuro */
+  #bs-text {
+    filter: blur(0);
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    transition: filter 0.8s ease;
+  }
+
+ 
+</style>
+
+
+
+<script type="module">
+import { waitForGSAP } from '/src/scripts/gsap-utils.js';
+
+
+  const initHero = (gsap) => {
+    const text = document.getElementById('bs-text');
+    const subtitle = document.getElementById('subtitle'); // Añadido: Selecciona el subtítulo
+    if (!text) return;
+    // === FASE 1: Encendido suave (como un foco que se calienta) ===
+    gsap.fromTo(text,
+      {
+        opacity: 0,
+        filter: 'blur(32px) brightness(0) contrast(0.8)',
+        scale: 0.92,
+        y: 20
+      },
+      {
+        opacity: 1,
+        filter: 'blur(0px) brightness(1) contrast(1)',
+        scale: 1,
+        y: 0,
+        duration: 1.5,
+        ease: 'power3.out',
+        onUpdate: function () {
+          // Simula calentamiento de luz
+          const progress = this.progress();
+          const brightness = gsap.utils.interpolate(0, 1.1, progress);
+          const blur = gsap.utils.interpolate(32, 0, progress);
+          text.style.filter = `blur(${blur}px) brightness(${brightness}) contrast(1)`;
+        }
+      }
+    );
+    // === FASE 2: Respiración ultraligera (profesional) ===
+    gsap.to(text, {
+      scale: 1.018,
+      filter: 'blur(0) brightness(1.12)',
+      duration: 3.2,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+      delay: 2.2
+    });
+    // === FASE 3: Micro-pulso de luz cada 8 segundos (sutil lujo) ===
+    gsap.to(text, {
+      filter: 'blur(0) brightness(1.25)',
+      duration: 0.6,
+      repeat: 1,
+      yoyo: true,
+      ease: 'power2.inOut',
+      delay: 8,
+      repeatDelay: 12
+    });
+    // === AÑADIDO: Animación para Black ~ Suite (desde abajo, con delay) ===
+    if (subtitle) {
+      gsap.fromTo(subtitle,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.4,
+          ease: 'power2.out',
+          delay: 1.7 // Poco después del BS (duration 1.5 + pequeño delay)
+        }
+      );
+    }
+  };
+  waitForGSAP().then(initHero);
+</script>
+
+
+
+
+
+
+
+

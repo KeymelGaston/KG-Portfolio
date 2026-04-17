@@ -1,0 +1,27 @@
+---
+// src/components/sections/Carousel.astro
+import { Image } from 'astro:assets';
+import imagencoyot from '../assets/imagencoyot.png';  // ajusta la ruta si es necesario
+---
+
+<div class="imagencoyot-container">
+  <Image 
+    src={imagencoyot} 
+    alt="El coyot en toda su gloria" 
+    width={1080} 
+    height={1350}
+    class="w-full h-auto object-cover"  <!-- o el estilo que quieras -->
+  />
+</div>
+
+<style>
+  .imagen-coyot-container {
+    /* Aquí pones el estilo que quieras: margin, padding, grid, etc. */
+    width: 100%;
+    max-width: 800px;     /* ejemplo */
+    margin: 2rem auto;    /* centrada con margen */
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+</style>

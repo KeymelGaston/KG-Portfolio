@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* SCROLLBAR DE LUJO – Visible pero minimalista en ambos temas */
+::-webkit-scrollbar {
+  width: 10px; /* un poco más grueso = más premium */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* sin fondo, limpio */
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4); /* slate-400 suave en light */
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box; /* hace que se vea más delgado y elegante */
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7); /* slate-500 más intenso al hover */
+  background-clip: content-box;
+}
+
+/* ≣ MODO OSCURO – Scrollbar visible pero sutil ≣ */
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18); /* blanco muy suave */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35); /* más visible al hover */
+}
+
+/* Firefox también (scrollbar-color + scrollbar-width) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
