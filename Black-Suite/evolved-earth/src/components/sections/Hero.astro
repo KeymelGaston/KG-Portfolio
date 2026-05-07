@@ -1,141 +1,201 @@
 ---
-// src/components/Hero.astro
+// src/components/sections/Hero.astro
 ---
 
-<!-- GSAP con defer (carga en background) -->
 <script is:global defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-
-
-
 
 <section
   id="hero"
-  class="relative min-h-screen flex flex-col items-center justify-center gap-6 bg-white dark:bg-black overflow-hidden transition-colors duration-1000 ease-in-out"
+  class="relative min-h-screen flex flex-col items-center justify-center bg-black overflow-hidden"
 >
-  <!-- BS -->
-  <h1
-    id="bs-text"
-    class="text-[14vw] md:text-[11vw] lg:text-[9vw] xl:text-[8vw]
-           font-['Playfair_Display'] italic font-bold text-black dark:text-white
-           opacity-0 select-none leading-tight tracking-tighter
-           will-change-filter will-change-opacity will-change-transform
-           drop-shadow-md dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.25)]"
-    style="font-family: 'Playfair Display', serif; font-style: italic;"
-    aria-label="BS"
-  >
-    BS
-  </h1>
 
-  <!-- Black ~ Suite -->
-  <p
-    id="subtitle"
-    class="text-[4.2vw] md:text-[3.4vw] lg:text-[2.7vw] xl:text-[2.2vw]
-           font-['Playfair_Display'] italic font-light
-           tracking-widest text-gray-700 dark:text-gray-200
-           opacity-0 select-none
-           will-change-transform will-change-opacity"
-    style="font-family: 'Playfair Display', serif; font-style: italic; letter-spacing: 0.3em;"
-  >
-    Black <span class="mx-2 text-gray-500 dark:text-gray-400">~</span> Suite
-  </p>
+  <!-- Grain overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Línea decorativa izquierda -->
+  <div id="line-left" class="absolute left-10 top-0 w-px bg-white/10 opacity-0" style="height: 100vh;"></div>
+  <!-- Línea decorativa derecha -->
+  <div id="line-right" class="absolute right-10 top-0 w-px bg-white/10 opacity-0" style="height: 100vh;"></div>
+
+  <!-- Contenido central -->
+  <div class="relative z-10 flex flex-col items-center gap-6 text-center px-6">
+
+    <!-- Logo KG -->
+    <div
+      id="kg-logo"
+      class="opacity-0 select-none"
+      aria-hidden="true"
+    >
+      <span class="kg-letter">K</span><span class="kg-dot">·</span><span class="kg-letter">G</span>
+    </div>
+
+    <!-- Separador -->
+    <div id="separator" class="w-0 h-px bg-white/30 mx-auto"></div>
+
+    <!-- Nombre -->
+    <h1
+      id="hero-name"
+      class="opacity-0 select-none tracking-[0.25em] text-white uppercase"
+      style="font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 4vw, 3rem); font-weight: 300; letter-spacing: 0.3em;"
+    >
+      Keymel Gastón
+    </h1>
+
+    <!-- Título -->
+    <p
+      id="hero-title"
+      class="opacity-0 select-none text-white/40 uppercase tracking-[0.4em]"
+      style="font-size: clamp(0.6rem, 1.2vw, 0.85rem); letter-spacing: 0.45em; font-family: 'Playfair Display', serif;"
+    >
+      Full Stack Developer
+    </p>
+
+    <!-- CTA -->
+    <a
+      id="hero-cta"
+      href="#projects"
+      class="opacity-0 mt-8 border border-white/20 text-white/50 hover:text-white hover:border-white/60 
+             transition-all duration-500 uppercase tracking-widest text-xs px-8 py-3"
+      style="letter-spacing: 0.3em;"
+    >
+      View Work
+    </a>
+
+  </div>
+
+  <!-- Scroll indicator -->
+  <div id="scroll-indicator" class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-0 flex flex-col items-center gap-2">
+    <span class="text-white/20 uppercase tracking-widest" style="font-size: 0.55rem; letter-spacing: 0.4em;">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
 </section>
 
 <style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
+
   html, body {
     margin: 0;
     padding: 0;
     width: 100%;
-    height: 100%;
-    min-height: 100vh;
+    background: #000;
     overflow-x: hidden;
-    transition: background-color 1s ease, color 1s ease; /* transición global extra */
   }
 
-  /* Mejora la transición del filtro en modo oscuro */
-  #bs-text {
-    filter: blur(0);
-    backface-visibility: hidden;
-    transform: translateZ(0);
-    transition: filter 0.8s ease;
+  /* Grain overlay */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 128px;
   }
 
- 
+  /* KG Logo */
+  #kg-logo {
+    line-height: 1;
+  }
+
+  .kg-letter {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(4rem, 14vw, 10rem);
+    color: white;
+    letter-spacing: -0.02em;
+  }
+
+  .kg-dot {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: rgba(255,255,255,0.2);
+    margin: 0 0.1em;
+  }
+
+  /* Scroll line animation */
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(1.2); }
+  }
 </style>
 
-
-
 <script type="module">
-import { waitForGSAP } from '/src/scripts/gsap-utils.js';
+  import { waitForGSAP } from '/src/scripts/gsap-utils.js';
 
+  const init = (gsap) => {
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-  const initHero = (gsap) => {
-    const text = document.getElementById('bs-text');
-    const subtitle = document.getElementById('subtitle'); // Añadido: Selecciona el subtítulo
-    if (!text) return;
-    // === FASE 1: Encendido suave (como un foco que se calienta) ===
-    gsap.fromTo(text,
-      {
-        opacity: 0,
-        filter: 'blur(32px) brightness(0) contrast(0.8)',
-        scale: 0.92,
-        y: 20
-      },
-      {
-        opacity: 1,
-        filter: 'blur(0px) brightness(1) contrast(1)',
-        scale: 1,
-        y: 0,
-        duration: 1.5,
-        ease: 'power3.out',
-        onUpdate: function () {
-          // Simula calentamiento de luz
-          const progress = this.progress();
-          const brightness = gsap.utils.interpolate(0, 1.1, progress);
-          const blur = gsap.utils.interpolate(32, 0, progress);
-          text.style.filter = `blur(${blur}px) brightness(${brightness}) contrast(1)`;
-        }
-      }
+    // Líneas laterales
+    tl.to(['#line-left', '#line-right'], {
+      opacity: 1,
+      duration: 1.2,
+      ease: 'power2.out'
+    })
+
+    // KG logo aparece con blur
+    .fromTo('#kg-logo',
+      { opacity: 0, filter: 'blur(20px)', scale: 0.95 },
+      { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1.4 },
+      '-=0.6'
+    )
+
+    // Separador se expande
+    .to('#separator', {
+      width: '60px',
+      duration: 0.8,
+      ease: 'power2.inOut'
+    }, '-=0.4')
+
+    // Nombre
+    .fromTo('#hero-name',
+      { opacity: 0, y: 16, letterSpacing: '0.5em' },
+      { opacity: 1, y: 0, letterSpacing: '0.25em', duration: 1 },
+      '-=0.3'
+    )
+
+    // Título
+    .fromTo('#hero-title',
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.8 },
+      '-=0.4'
+    )
+
+    // CTA
+    .fromTo('#hero-cta',
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.8 },
+      '-=0.3'
+    )
+
+    // Scroll indicator
+    .fromTo('#scroll-indicator',
+      { opacity: 0 },
+      { opacity: 1, duration: 1 },
+      '-=0.2'
     );
-    // === FASE 2: Respiración ultraligera (profesional) ===
-    gsap.to(text, {
-      scale: 1.018,
-      filter: 'blur(0) brightness(1.12)',
-      duration: 3.2,
+
+    // Respiración suave del logo
+    gsap.to('#kg-logo', {
+      scale: 1.015,
+      duration: 3.5,
       repeat: -1,
       yoyo: true,
       ease: 'sine.inOut',
-      delay: 2.2
+      delay: 3
     });
-    // === FASE 3: Micro-pulso de luz cada 8 segundos (sutil lujo) ===
-    gsap.to(text, {
-      filter: 'blur(0) brightness(1.25)',
-      duration: 0.6,
-      repeat: 1,
-      yoyo: true,
-      ease: 'power2.inOut',
-      delay: 8,
-      repeatDelay: 12
-    });
-    // === AÑADIDO: Animación para Black ~ Suite (desde abajo, con delay) ===
-    if (subtitle) {
-      gsap.fromTo(subtitle,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.4,
-          ease: 'power2.out',
-          delay: 1.7 // Poco después del BS (duration 1.5 + pequeño delay)
-        }
-      );
-    }
   };
-  waitForGSAP().then(initHero);
+
+  waitForGSAP().then(init);
 </script>
-
-
-
-
 
 
 

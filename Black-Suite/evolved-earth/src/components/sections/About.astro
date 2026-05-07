@@ -1,77 +1,120 @@
 ---
-// src/sections/About.astro
+// src/components/sections/About.astro
+import { Image } from 'astro:assets';
+import profile from '../../assets/profile.jpg';
 ---
 
+<section
+  id="about"
+  class="relative min-h-screen flex items-center justify-center bg-black px-6 py-32 overflow-hidden"
+>
+  <div class="grain-overlay"></div>
 
+  <div class="relative z-10 max-w-4xl w-full grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-20 items-center">
 
-<section id="about" class="relative py-32 px-6 bg-gray-50 dark:bg-black overflow-hidden">
-  <div class="max-w-2xl mx-auto text-center space-y-8">
-    <!-- Título "About Me" -->
-    <h2
-      id="about-title"
-      class="text-[8vw] md:text-[6vw] lg:text-[5vw] 
-             font-['Playfair_Display'] italic font-bold 
-             text-black dark:text-white
-             opacity-0 translate-y-16 
-             will-change-transform will-change-opacity
-             drop-shadow-md dark:drop-shadow-[0_0_30px_rgba(255,255,255,0.2)]"
-      style="font-family: 'Playfair Display', serif; font-style: italic;"
-    >
-      About Me
-    </h2>
+    <!-- Columna izquierda: número + título -->
+    <div id="about-left" class="opacity-0 flex flex-col gap-6">
+      <span
+        class="text-white/10 select-none"
+        style="font-family: 'Playfair Display', serif; font-size: clamp(5rem, 15vw, 9rem); font-weight: 700; line-height: 1; font-style: italic;"
+      >
+        01
+      </span>
+      <div class="w-12 h-px bg-white/20"></div>
+      <h2
+        class="text-white uppercase tracking-[0.3em] text-sm"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        About
+      </h2>
 
-    <!-- Subtítulo -->
-    <p
-      class="text-[4.5vw] md:text-[3vw] lg:text-[2.2vw] 
-             font-bold tracking-tight 
-             text-gray-900 dark:text-gray-100
-             opacity-0 translate-y-20
-             will-change-transform will-change-opacity"
-      data-about="subtitle"
-      style="font-family: 'Playfair Display', serif; font-style: italic; letter-spacing: 0.3em;"
-    >
-      I’m a sussy baka.
-    </p>
+      <!-- Foto circular -->
+      <div id="profile-img" class="opacity-0 mt-4">
+        <div class="profile-circle">
+          <Image
+            src={profile}
+            alt="Keymel Gastón"
+            width={160}
+            height={160}
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: texto (ocupa 2 columnas) -->
+    <div id="about-right" class="opacity-0 flex flex-col gap-8 md:col-span-2">
+      <p
+        class="text-white/80 leading-relaxed"
+        style="font-family: 'Playfair Display', serif; font-size: clamp(1rem, 1.8vw, 1.2rem); font-weight: 300;"
+      >
+        I'm a Full Stack Developer focused on building clean, functional, and visually refined digital experiences.
+      </p>
+      <p
+        class="text-white/40 leading-relaxed text-sm"
+        style="font-family: 'Playfair Display', serif; font-weight: 300; line-height: 1.9;"
+      >
+        I work across the full stack — from crafting responsive interfaces with HTML, CSS, and JavaScript, to building data-driven tools and simulations with Python. I care about structure, clarity, and delivering work that actually solves problems.
+      </p>
+
+      <!-- Skills -->
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        {['HTML & CSS', 'JavaScript', 'Python', 'Git & GitHub', 'Astro', 'Data Visualization'].map(skill => (
+          <div class="flex items-center gap-2">
+            <div class="w-1 h-1 rounded-full bg-white/30"></div>
+            <span class="text-white/40 text-xs uppercase tracking-widest" style="font-family: 'Playfair Display', serif; letter-spacing: 0.2em;">{skill}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
   </div>
 </section>
 
+<style is:global>
+  .profile-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 0 30px rgba(255,255,255,0.04);
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+  }
 
+  .profile-circle:hover {
+    border-color: rgba(255,255,255,0.3);
+    box-shadow: 0 0 40px rgba(255,255,255,0.08);
+  }
+</style>
 
 <script type="module">
   import { waitForGSAP } from '/src/scripts/gsap-utils.js';
 
-  waitForGSAP().then(() => {
-    // Título
-    gsap.fromTo("#about-title", 
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.4,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: "#about",
-          start: "top 80%",
-          toggleActions: "play none none reverse"
+  const init = (gsap) => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          gsap.fromTo('#about-left',
+            { opacity: 0, x: -30 },
+            { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out' }
+          );
+          gsap.fromTo('#about-right',
+            { opacity: 0, x: 30 },
+            { opacity: 1, x: 0, duration: 1.2, ease: 'power3.out', delay: 0.3 }
+          );
+          gsap.fromTo('#profile-img',
+            { opacity: 0, scale: 0.9 },
+            { opacity: 1, scale: 1, duration: 1, ease: 'power3.out', delay: 0.6 }
+          );
+          observer.disconnect();
         }
-      }
-    );
+      });
+    }, { threshold: 0.2 });
 
-    // Subtítulo
-    gsap.fromTo("[data-about='subtitle']", 
-      { opacity: 0, y: 60 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1.3,
-        delay: 0.5,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: "#about",
-          start: "top 80%",
-          toggleActions: "play none none reverse"
-        }
-      }
-    );
-  });
+    const section = document.getElementById('about');
+    if (section) observer.observe(section);
+  };
+
+  waitForGSAP().then(init);
 </script>

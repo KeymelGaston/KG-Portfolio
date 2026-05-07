@@ -1,30 +1,19 @@
 ---
 // src/pages/index.astro
-import Hero from '../components/sections/Hero.astro';
 import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/sections/Navbar.astro';
+import Hero from '../components/sections/Hero.astro';
 import About from '../components/sections/About.astro';
-import { Image } from 'astro:assets';
-import Carousel from '../components/sections/Carousel.astro';
+import Projects from '../components/sections/Projects.astro';
+import Contact from '../components/sections/Contact.astro';
 ---
 
-<Layout title="BS | Portfolio">
-  <main class="flex flex-col min-h-screen">
+<Layout title="Keymel Gastón — Full Stack Developer">
+  <Navbar />
+  <main class="flex flex-col bg-black">
     <Hero />
     <About />
-    <imagencoyot />
-
-    </div>
-
-
-    
-
-
-    </div>
-
-
-
-
-
-    <!-- Aquí irán Proyectos, Contacto, etc. -->
+    <Projects />
+    <Contact />
   </main>
 </Layout>

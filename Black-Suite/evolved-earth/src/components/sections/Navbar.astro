@@ -1,0 +1,93 @@
+---
+// src/components/sections/Navbar.astro
+---
+
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 px-10 py-6 flex justify-between items-center">
+
+  <!-- Logo KG -->
+  <a
+    href="#hero"
+    id="nav-logo"
+    class="opacity-0 text-white/20 hover:text-white/70 transition-all duration-500 select-none"
+    style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; letter-spacing: 0.05em;"
+  >
+    K·G
+  </a>
+
+  <!-- Links -->
+  <ul id="nav-links" class="opacity-0 hidden md:flex gap-10 list-none m-0 p-0">
+    {['About', 'Projects', 'Contact'].map(item => (
+      <li>
+        <a
+          href={`#${item.toLowerCase()}`}
+          class="nav-link text-white/20 hover:text-white/70 transition-all duration-500 uppercase text-xs"
+          style="letter-spacing: 0.35em; font-family: 'Playfair Display', serif;"
+        >
+          {item}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+</nav>
+
+<style is:global>
+  /* Navbar se vuelve más visible al hacer scroll */
+  #navbar.scrolled {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Link activo */
+  .nav-link.active {
+    color: rgba(255,255,255,0.7) !important;
+  }
+</style>
+
+<script type="module">
+  import { waitForGSAP } from '/src/scripts/gsap-utils.js';
+
+  const init = (gsap) => {
+    // Aparece suavemente al cargar
+    gsap.fromTo('#nav-logo',
+      { opacity: 0, y: -8 },
+      { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 2.5 }
+    );
+    gsap.fromTo('#nav-links',
+      { opacity: 0, y: -8 },
+      { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 2.7 }
+    );
+
+    // Fondo al hacer scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar?.classList.add('scrolled');
+      } else {
+        navbar?.classList.remove('scrolled');
+      }
+    });
+
+    // Link activo según sección visible
+    const sections = ['hero', 'about', 'projects', 'contact'];
+    const links = document.querySelectorAll('.nav-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => link.classList.remove('active'));
+          const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+          active?.classList.add('active');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  };
+
+  waitForGSAP().then(init);
+</script>

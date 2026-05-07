@@ -1,0 +1,113 @@
+---
+// src/components/sections/Contact.astro
+---
+
+<section
+  id="contact"
+  class="relative min-h-screen flex items-center justify-center bg-black px-6 py-32 overflow-hidden"
+>
+  <div class="grain-overlay"></div>
+
+  <div class="relative z-10 max-w-4xl w-full flex flex-col gap-16 items-center text-center">
+
+    <!-- Header -->
+    <div id="contact-header" class="opacity-0 flex flex-col gap-6 items-center">
+      <span
+        class="text-white/10 select-none"
+        style="font-family: 'Playfair Display', serif; font-size: clamp(5rem, 15vw, 9rem); font-weight: 700; line-height: 1; font-style: italic;"
+      >
+        03
+      </span>
+      <div class="w-12 h-px bg-white/20"></div>
+      <h2
+        class="text-white uppercase tracking-[0.3em] text-sm"
+        style="font-family: 'Playfair Display', serif;"
+      >
+        Contact
+      </h2>
+    </div>
+
+    <!-- Texto + CTA -->
+    <div id="contact-body" class="opacity-0 flex flex-col gap-10 items-center max-w-lg">
+      <p
+        class="text-white/40 leading-relaxed"
+        style="font-family: 'Playfair Display', serif; font-size: clamp(1rem, 1.8vw, 1.15rem); font-weight: 300; line-height: 1.9;"
+      >
+        Available for freelance projects. If you have something in mind, let's talk.
+      </p>
+
+      <a
+        href="mailto:keymelgastonbatista@gmail.com"
+        class="group relative border border-white/20 hover:border-white/50 text-white/50 hover:text-white
+               transition-all duration-500 uppercase tracking-widest text-xs px-12 py-4"
+        style="letter-spacing: 0.35em;"
+      >
+        keymelgastonbatista@gmail.com
+      </a>
+
+      <!-- Links -->
+      <div class="flex gap-8 mt-4">
+        <a
+          href="https://github.com/KeymelGaston"
+          target="_blank"
+          class="text-white/20 hover:text-white/60 transition-colors duration-300 uppercase text-xs tracking-widest"
+          style="letter-spacing: 0.25em; font-family: 'Playfair Display', serif;"
+        >
+          GitHub
+        </a>
+        <span class="text-white/10">·</span>
+        <a
+          href="https://www.upwork.com/freelancers/~0161acaae6946773ea"
+          target="_blank"
+          class="text-white/20 hover:text-white/60 transition-colors duration-300 uppercase text-xs tracking-widest"
+          style="letter-spacing: 0.25em; font-family: 'Playfair Display', serif;"
+        >
+          Upwork
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="contact-footer" class="opacity-0 mt-16 flex flex-col items-center gap-3">
+      <div class="w-px h-12 bg-white/10"></div>
+      <span
+        class="text-white/15 text-xs uppercase tracking-widest"
+        style="letter-spacing: 0.3em; font-family: 'Playfair Display', serif;"
+      >
+        Keymel Gastón © 2026
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<script type="module">
+  import { waitForGSAP } from '/src/scripts/gsap-utils.js';
+
+  const init = (gsap) => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          gsap.fromTo('#contact-header',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }
+          );
+          gsap.fromTo('#contact-body',
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.3 }
+          );
+          gsap.fromTo('#contact-footer',
+            { opacity: 0 },
+            { opacity: 1, duration: 1, delay: 0.6 }
+          );
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.15 });
+
+    const section = document.getElementById('contact');
+    if (section) observer.observe(section);
+  };
+
+  waitForGSAP().then(init);
+</script>
